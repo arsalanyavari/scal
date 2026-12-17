@@ -4,6 +4,11 @@ on:
   release:
     types:
       - published
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -28,6 +33,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -54,7 +61,7 @@ jobs:
             fi
             fpm -s dir -t deb \
               -n $app \
-              -v ${{ github.ref_name }} \
+              -v ${{ inputs.tag || github.ref_name }} \
               -a ${{ matrix.deb_arch }} \
               --maintainer "Amir Arsalan Yavari" \
               --description "$app application" \
@@ -76,7 +83,7 @@ jobs:
             fi
             fpm -s dir -t rpm \
               -n $app \
-              -v ${{ github.ref_name }} \
+              -v ${{ inputs.tag || github.ref_name }} \
               -a ${{ matrix.rpm_arch }} \
               --maintainer "Amir Arsalan Yavari" \
               --description "$app application" \
@@ -90,6 +97,7 @@ jobs:
       - name: Upload packages
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
             *.deb
             *.rpm
@@ -128,8 +136,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release download ${{ github.ref_name }} --repo ${{ github.repository }} --pattern '*.deb' --dir apt/ --clobber || true
-          gh release download ${{ github.ref_name }} --repo ${{ github.repository }} --pattern '*.rpm' --dir yum/ --clobber || true
+          gh release download ${{ inputs.tag || github.ref_name }} --repo ${{ github.repository }} --pattern '*.deb' --dir apt/ --clobber || true
+          gh release download ${{ inputs.tag || github.ref_name }} --repo ${{ github.repository }} --pattern '*.rpm' --dir yum/ --clobber || true
 
       - name: Build APT Repository
         run: |

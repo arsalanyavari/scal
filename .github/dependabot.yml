@@ -10,3 +10,6 @@ updates:
     schedule:
       interval: "semiannually"
     open-pull-requests-limit: 5
+    commit-message:
+      prefix: "fix"
+      include: "scope"
