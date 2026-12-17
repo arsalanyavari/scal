@@ -22,7 +22,7 @@ fn run_command(program_name: &str, args: &[&str]) -> (String, String, i32) {
 
 #[test]
 fn test_jcal_current_month() {
-    let (stdout, stderr, exit_code) = run_command("jcal", &[]);
+    let (stdout, stderr, exit_code) = run_command("scal", &[]);
 
     assert_eq!(
         exit_code, 0,
@@ -40,7 +40,7 @@ fn test_jcal_current_month() {
 #[test]
 fn test_jcal_specific_year() {
     // Test `jcal 1400` (Year 1400)
-    let (stdout, stderr, exit_code) = run_command("jcal", &["1400"]);
+    let (stdout, stderr, exit_code) = run_command("scal", &["1400"]);
     assert_eq!(
         exit_code, 0,
         "jcal 1400 should exit with 0. Stderr: {}",
@@ -64,7 +64,7 @@ fn test_jcal_specific_year() {
 #[test]
 fn test_jdate_current_date() {
     // This test assumes `jdate` with no arguments prints the current Jalali date.
-    let (stdout, stderr, exit_code) = run_command("jdate", &[]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &[]);
 
     assert_eq!(exit_code, 0, "jdate should exit with 0. Stderr: {}", stderr);
 
@@ -105,7 +105,7 @@ fn test_jdate_current_date() {
 #[test]
 fn test_jdate_jalali_to_gregorian() {
     // Test `jdate -g 1399/1/1` for Jalali to Gregorian
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1399/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1399/1/1"]);
 
     assert_eq!(
         exit_code, 0,
@@ -124,7 +124,7 @@ fn test_jdate_jalali_to_gregorian() {
 #[test]
 fn test_jdate_gregorian_to_jalali() {
     // Test `jdate -j 2020/3/20` for Gregorian to Jalali
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "2020/3/20"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "2020/3/20"]);
 
     assert_eq!(
         exit_code, 0,
@@ -143,7 +143,7 @@ fn test_jdate_gregorian_to_jalali() {
 #[test]
 fn test_g2j_unix_epoch() {
     // Unix epoch: 1970/1/1
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "1970/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "1970/1/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Pan")
@@ -157,7 +157,7 @@ fn test_g2j_unix_epoch() {
 
 #[test]
 fn test_g2j_before_unix_epoch() {
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "1969/12/31"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "1969/12/31"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Cha")
@@ -171,7 +171,7 @@ fn test_g2j_before_unix_epoch() {
 
 #[test]
 fn test_g2j_after_unix_epoch() {
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "1970/1/2"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "1970/1/2"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Jom")
@@ -185,7 +185,7 @@ fn test_g2j_after_unix_epoch() {
 
 #[test]
 fn test_g2j_pre_1900() {
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "1899/12/31"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "1899/12/31"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Yek")
@@ -196,7 +196,7 @@ fn test_g2j_pre_1900() {
         stdout
     );
 
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "1800/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "1800/1/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Cha")
@@ -211,7 +211,7 @@ fn test_g2j_pre_1900() {
 #[test]
 fn test_g2j_leap_years_gregorian() {
     // Century leap year: 2000/2/29
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "2000/2/29"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "2000/2/29"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Ses")
@@ -223,7 +223,7 @@ fn test_g2j_leap_years_gregorian() {
     );
 
     // Normal leap year: 2004/2/29
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "2004/2/29"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "2004/2/29"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Yek")
@@ -235,7 +235,7 @@ fn test_g2j_leap_years_gregorian() {
     );
 
     // Century non-leap year: 1900/2/28
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "1900/2/28"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "1900/2/28"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Cha")
@@ -247,7 +247,7 @@ fn test_g2j_leap_years_gregorian() {
     );
 
     // Day after 1900/2/28
-    let (stdout_next, stderr_next, exit_code_next) = run_command("jdate", &["-j", "1900/3/1"]);
+    let (stdout_next, stderr_next, exit_code_next) = run_command("sdate", &["-j", "1900/3/1"]);
     assert_eq!(exit_code_next, 0, "Stderr: {}", stderr_next);
     assert!(
         stdout_next.contains("Pan")
@@ -261,14 +261,14 @@ fn test_g2j_leap_years_gregorian() {
 
 #[test]
 fn test_g2j_month_boundaries_gregorian() {
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "2023/1/31"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "2023/1/31"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("1401") && stdout.contains("Bahman") && stdout.contains("11"),
         "Got: {}",
         stdout
     );
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "2023/2/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "2023/2/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("1401") && stdout.contains("Bahman") && stdout.contains("12"),
@@ -276,14 +276,14 @@ fn test_g2j_month_boundaries_gregorian() {
         stdout
     );
 
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "2023/12/31"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "2023/12/31"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("1402") && stdout.contains("Dey") && stdout.contains("10"),
         "Got: {}",
         stdout
     );
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-j", "2024/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-j", "2024/1/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("1402") && stdout.contains("Dey") && stdout.contains("11"),
@@ -295,7 +295,7 @@ fn test_g2j_month_boundaries_gregorian() {
 #[test]
 fn test_g2j_invalid_gregorian_dates() {
     // Non-leap year, invalid Feb 29
-    let (_, stderr, exit_code) = run_command("jdate", &["-j", "2023/2/29"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-j", "2023/2/29"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid date 2023/2/29"
@@ -307,7 +307,7 @@ fn test_g2j_invalid_gregorian_dates() {
     );
 
     // Invalid month
-    let (_, stderr, exit_code) = run_command("jdate", &["-j", "2023/13/1"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-j", "2023/13/1"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid month 2023/13/1"
@@ -318,7 +318,7 @@ fn test_g2j_invalid_gregorian_dates() {
         stderr
     );
 
-    let (_, stderr, exit_code) = run_command("jdate", &["-j", "2023/0/1"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-j", "2023/0/1"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid month 2023/0/1"
@@ -329,7 +329,7 @@ fn test_g2j_invalid_gregorian_dates() {
         stderr
     );
 
-    let (_, stderr, exit_code) = run_command("jdate", &["-j", "2023/-1/1"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-j", "2023/-1/1"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid month 2023/-1/1"
@@ -341,7 +341,7 @@ fn test_g2j_invalid_gregorian_dates() {
     );
 
     // Invalid day
-    let (_, stderr, exit_code) = run_command("jdate", &["-j", "2023/1/32"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-j", "2023/1/32"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid day 2023/1/32"
@@ -352,7 +352,7 @@ fn test_g2j_invalid_gregorian_dates() {
         stderr
     );
 
-    let (_, stderr, exit_code) = run_command("jdate", &["-j", "2023/1/0"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-j", "2023/1/0"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid day 2023/1/0"
@@ -363,7 +363,7 @@ fn test_g2j_invalid_gregorian_dates() {
         stderr
     );
 
-    let (_, stderr, exit_code) = run_command("jdate", &["-j", "2023/1/-10"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-j", "2023/1/-10"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid day 2023/1/-10"
@@ -380,7 +380,7 @@ fn test_g2j_invalid_gregorian_dates() {
 #[test]
 fn test_j2g_jalali_leap_years() {
     // End of Jalali leap year 1399 (Esfand has 30 days)
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1399/12/30"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1399/12/30"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2021") && stdout.contains("Mar") && stdout.contains("20"),
@@ -389,7 +389,7 @@ fn test_j2g_jalali_leap_years() {
     );
 
     // Start of next Jalali year (1400/1/1)
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1400/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1400/1/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2021") && stdout.contains("Mar") && stdout.contains("21"),
@@ -398,7 +398,7 @@ fn test_j2g_jalali_leap_years() {
     );
 
     // End of Jalali non-leap year 1398 (Esfand has 29 days)
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1398/12/29"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1398/12/29"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2020") && stdout.contains("Mar") && stdout.contains("19"),
@@ -407,7 +407,7 @@ fn test_j2g_jalali_leap_years() {
     );
 
     // Invalid: 1398/12/30 (non-leap year, Esfand only 29 days)
-    let (_, stderr, exit_code) = run_command("jdate", &["-g", "1398/12/30"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-g", "1398/12/30"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid date 1398/12/30"
@@ -419,7 +419,7 @@ fn test_j2g_jalali_leap_years() {
     );
 
     // Jalali leap year 1403 (Esfand has 30 days)
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1403/12/30"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1403/12/30"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2025") && stdout.contains("Mar") && stdout.contains("20"),
@@ -432,14 +432,14 @@ fn test_j2g_jalali_leap_years() {
 fn test_j2g_month_transitions_jalali() {
     // Sample year 1402 (non-leap)
     // Farvardin (31) to Ordibehesht (31)
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1402/1/31"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1402/1/31"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2023") && stdout.contains("Apr") && stdout.contains("20"),
         "Got: {}",
         stdout
     );
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1402/2/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1402/2/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2023") && stdout.contains("Apr") && stdout.contains("21"),
@@ -448,14 +448,14 @@ fn test_j2g_month_transitions_jalali() {
     );
 
     // Shahrivar (31) to Mehr (30)
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1402/6/31"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1402/6/31"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2023") && stdout.contains("Sep") && stdout.contains("22"),
         "Got: {}",
         stdout
     );
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1402/7/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1402/7/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2023") && stdout.contains("Sep") && stdout.contains("23"),
@@ -464,14 +464,14 @@ fn test_j2g_month_transitions_jalali() {
     );
 
     // Bahman (30) to Esfand (29 in 1402)
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1402/11/30"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1402/11/30"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2024") && stdout.contains("Feb") && stdout.contains("19"),
         "Got: {}",
         stdout
     );
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1402/12/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1402/12/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2024") && stdout.contains("Feb") && stdout.contains("20"),
@@ -480,14 +480,14 @@ fn test_j2g_month_transitions_jalali() {
     );
 
     // End of non-leap year: 1402/12/29 to 1403/1/1
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1402/12/29"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1402/12/29"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2024") && stdout.contains("Mar") && stdout.contains("19"),
         "Got: {}",
         stdout
     );
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1403/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1403/1/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("2024") && stdout.contains("Mar") && stdout.contains("20"),
@@ -498,7 +498,7 @@ fn test_j2g_month_transitions_jalali() {
 
 #[test]
 fn test_j2g_pre_1300sh() {
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1299/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1299/1/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Sun")
@@ -509,7 +509,7 @@ fn test_j2g_pre_1300sh() {
         stdout
     );
 
-    let (stdout, stderr, exit_code) = run_command("jdate", &["-g", "1200/1/1"]);
+    let (stdout, stderr, exit_code) = run_command("sdate", &["-g", "1200/1/1"]);
     assert_eq!(exit_code, 0, "Stderr: {}", stderr);
     assert!(
         stdout.contains("Wed")
@@ -524,7 +524,7 @@ fn test_j2g_pre_1300sh() {
 #[test]
 fn test_j2g_invalid_jalali_dates() {
     // Invalid day for a 31-day month (Farvardin)
-    let (_, stderr, exit_code) = run_command("jdate", &["-g", "1402/1/32"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-g", "1402/1/32"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid date 1402/1/32"
@@ -536,7 +536,7 @@ fn test_j2g_invalid_jalali_dates() {
     );
 
     // Invalid day for a 30-day month (Mehr)
-    let (_, stderr, exit_code) = run_command("jdate", &["-g", "1402/7/31"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-g", "1402/7/31"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid date 1402/7/31"
@@ -548,7 +548,7 @@ fn test_j2g_invalid_jalali_dates() {
     );
 
     // Invalid month
-    let (_, stderr, exit_code) = run_command("jdate", &["-g", "1402/13/1"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-g", "1402/13/1"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid month 1402/13/1"
@@ -560,7 +560,7 @@ fn test_j2g_invalid_jalali_dates() {
     );
 
     // Invalid day for Esfand in a non-leap year (1400)
-    let (_, stderr, exit_code) = run_command("jdate", &["-g", "1400/12/30"]);
+    let (_, stderr, exit_code) = run_command("sdate", &["-g", "1400/12/30"]);
     assert_ne!(
         exit_code, 0,
         "Expected non-zero exit for invalid date 1400/12/30"
